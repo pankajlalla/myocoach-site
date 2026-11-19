@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy | MyoCoach - Smart Workout & Recovery Tracker</title>
-  <meta name="description" content="Official Privacy Policy for the MyoCoach mobile application and web platform. Detailed disclosures for Google Health Connect, workout telemetry, Bluetooth sensors, and user data rights.">
+  <meta name="description" content="Official Privacy Policy for the MyoCoach mobile application and web platform. Detailed disclosures for Google Health Connect, workout telemetry, Bluetooth sensors, data retention practices, and user data rights.">
   <link rel="canonical" href="https://myocoach.app/privacy.html">
-  <link rel="icon" type="image/png" href="icon.png">
-  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-65RC7598L8"></script>
@@ -236,7 +237,7 @@
   <header>
     <div class="header-content">
       <a href="/" class="brand">
-        <img src="/favicon.png" alt="MyoCoach Icon">
+        <img src="/icon.png" alt="MyoCoach Icon" onerror="this.src='/favicon.png'">
         <span>MyoCoach</span>
       </a>
       <a href="/" class="back-link">&larr; Back to App Home</a>
@@ -248,6 +249,7 @@
       <div style="margin-bottom: 12px;">
         <span class="badge">Privacy &amp; Data Governance</span>
         <span class="badge">Google Play Health Policy Compliant</span>
+        <span class="badge">User Data &amp; Retention Compliant</span>
       </div>
 
       <h1>Privacy Policy for MyoCoach</h1>
@@ -256,7 +258,7 @@
         <strong>Application:</strong> MyoCoach (Android Mobile &amp; Web Platform)<br>
         <strong>Developer:</strong> Pankaj Lalla (Rajasthan, India)<br>
         <strong>Official Website:</strong> <a href="https://myocoach.app">https://myocoach.app</a><br>
-        <strong>Last Updated:</strong> September 25, 2026
+        <strong>Last Updated:</strong> November 19, 2026
       </div>
 
       <p>This Privacy Policy outlines the policies, procedures, and security controls governing how <strong>MyoCoach</strong> ("We", "Us", or "Our") collects, accesses, processes, synchronizes, and safeguards information when you use the MyoCoach mobile application (the "Application") and website located at <a href="https://myocoach.app">https://myocoach.app</a> (the "Service").</p>
@@ -345,26 +347,87 @@
         <li><strong>Coach-Athlete Collaboration:</strong> If you intentionally connect your account with a verified coach on MyoCoach, only your authorized coach can view your assigned routines and logged gym sessions. You can disconnect from your coach at any time in Settings.</li>
       </ul>
 
-      <h2>5. User Controls, Data Retention &amp; Permanent Deletion</h2>
-      <p>You have full autonomy over your data:</p>
+      <h2 id="data-retention">5. Data Retention Policy &amp; Practices</h2>
+      <div class="alert-box">
+        <p><strong>Explicit Data Retention &amp; Non-Retention Notice:</strong> In strict compliance with the Google Play User Data Policy, MyoCoach clearly discloses its data retention practices. We retain personal and health data only for the duration necessary to provide core athletic logging, progressive overload calculations, and account features, or until a deletion request is initiated. For transient hardware features (such as camera optical scanning), we explicitly state that we do <strong>NOT store or retain user data</strong>.</p>
+      </div>
+      <p>In accordance with Google Play User Data and Health Connect policies, MyoCoach maintains transparent, clearly defined data retention practices. We retain your personal, health, and fitness data only for as long as necessary to fulfill the purposes described in this Privacy Policy, provide core workout and recovery tracking features, maintain progressive overload analytics, and comply with applicable legal obligations.</p>
+
+      <h3>A. Data Retention Schedule by Category</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Data Category</th>
+            <th>Retention Period</th>
+            <th>Retention Criteria &amp; Storage Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>User Profile &amp; Account Information</strong><br>(Email, Display Name, User ID)</td>
+            <td><strong>Duration of active account</strong></td>
+            <td>Retained for as long as you maintain an active MyoCoach account. Automatically purged upon user deletion request or after 24 months of continuous account inactivity. Stored securely in Google Firebase Authentication and Cloud Firestore.</td>
+          </tr>
+          <tr>
+            <td><strong>Workout Logs, Routines &amp; Exercise History</strong><br>(Sets, reps, load, RPE, exercise notes, timestamps)</td>
+            <td><strong>Duration of active account</strong> or until individually deleted</td>
+            <td>Retained while your account is active to generate longitudinal strength progression charts, 1RM estimates, hypertrophy volume splits, and PR history. Users can delete individual workout sessions, routines, or entire history at any time.</td>
+          </tr>
+          <tr>
+            <td><strong>Google Health Connect Biometrics</strong><br>(Heart rate, steps, sleep duration, active calories, body weight)</td>
+            <td><strong>Rolling 30 days locally / Duration of active account in cloud</strong></td>
+            <td>Cached locally on-device for a rolling window of up to 30 days to compute daily physical readiness, muscle recovery scores, and fatigue baselines. Aggregated metrics synced to your secure private cloud account are retained for your active account lifespan or until you disconnect Health Connect or request account deletion.</td>
+          </tr>
+          <tr>
+            <td><strong>Local On-Device Database &amp; App Cache</strong><br>(Local SQLite / SharedPreferences preferences)</td>
+            <td><strong>Until app uninstallation or cache clear</strong></td>
+            <td>Retained directly on the user's physical device hardware. Cleared instantly whenever the user selects "Clear Data" / "Clear Cache" in Android App Info or uninstalls the MyoCoach application.</td>
+          </tr>
+          <tr>
+            <td><strong>Camera &amp; QR / Barcode Optical Feeds</strong><br>(Equipment barcode scanning, coach pairing)</td>
+            <td><strong>Zero Retention (0 seconds)</strong></td>
+            <td><strong>We explicitly state that we do NOT store or retain camera or optical data.</strong> Camera feed frames are processed strictly in-memory in real time on your device for immediate optical recognition and are never saved to disk, recorded, or transmitted to any server.</td>
+          </tr>
+          <tr>
+            <td><strong>Crash Logs &amp; Aggregated Diagnostics</strong><br>(Firebase Crashlytics, Google Analytics for Firebase)</td>
+            <td><strong>Up to 90 days (Crashlytics) / Up to 14 months (Analytics)</strong></td>
+            <td>Aggregated diagnostic reports and performance metrics are retained in accordance with Google Firebase's standard retention schedules. These logs contain no personally identifiable health data or workout contents.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>B. Criteria Determining Retention Periods</h3>
+      <p>The criteria used to determine our data retention periods include:</p>
       <ul>
-        <li><strong>How to Revoke Health Connect Permissions:</strong> You can modify or revoke MyoCoach's Health Connect permissions at any time on your Android device by going to:<br>
-        <code>Settings &rarr; Security &amp; Privacy &rarr; Privacy &rarr; Health Connect &rarr; Apps with access &rarr; MyoCoach</code>.</li>
-        <li><strong>How to Permanently Delete Your Account &amp; Data:</strong>
-          <ol>
-            <li><strong>In-App:</strong> Open the MyoCoach app &rarr; go to <strong>Settings</strong> &rarr; scroll to <strong>Account</strong> &rarr; tap <strong>Delete Account &amp; Data</strong>. All workout records, routines, biometrics, and cloud backups will be permanently purged.</li>
-            <li><strong>By Email Request:</strong> Send an email from your registered account email to <a href="mailto:pandude29@gmail.com">pandude29@gmail.com</a> with the subject <em>"Data Deletion Request"</em>. We will permanently delete your account and all associated records from our live databases within 14 days.</li>
-          </ol>
-        </li>
+        <li><strong>Provision of Service:</strong> Workout and strength logs are retained to enable historical progress tracking and multi-month muscle hypertrophy analytics as long as you use the application.</li>
+        <li><strong>User Choice:</strong> You retain complete control over your data. You may modify or delete any workout entry, revoke Health Connect synchronization, or delete your account at any time.</li>
+        <li><strong>Inactivity Schedule:</strong> Accounts that remain completely dormant without any user sign-in or workout logging activity for more than <strong>24 consecutive months</strong> are automatically flagged for archival and permanent deletion.</li>
+        <li><strong>Statutory and Legal Compliance:</strong> In the rare event of legal disputes, accounting, or security audit requirements, necessary technical logs may be retained for the minimum statutory period required by applicable law.</li>
       </ul>
 
-      <h2>6. Children's Privacy</h2>
+      <h2 id="deletion">6. User Controls, Access Rights &amp; Permanent Deletion</h2>
+      <div id="data-deletion"></div>
+      <p>You have full autonomy over your data and how it is processed:</p>
+      <ul>
+        <li><strong>How to Revoke Health Connect Permissions:</strong> You can modify or revoke MyoCoach's Health Connect permissions at any time on your Android device by going to:<br>
+        <code>Settings &rarr; Security &amp; Privacy &rarr; Privacy &rarr; Health Connect &rarr; Apps with access &rarr; MyoCoach</code>. When revoked, MyoCoach immediately stops reading or synchronizing health metrics.</li>
+        <li><strong>How to Permanently Delete Your Account &amp; Data:</strong>
+          <ol>
+            <li><strong>In-App Deletion:</strong> Open the MyoCoach app &rarr; go to <strong>Settings</strong> &rarr; scroll to <strong>Account</strong> &rarr; tap <strong>Delete Account &amp; Data</strong>. All workout records, routines, biometrics, user profile info, and cloud backups will be permanently purged immediately from live production databases.</li>
+            <li><strong>Web / Email Deletion Request:</strong> If you cannot access the app, send an email from your registered account email to <a href="mailto:pandude29@gmail.com">pandude29@gmail.com</a> with the subject <em>"Data Deletion Request"</em>. We will process and permanently delete your account and all associated records from our live systems within <strong>14 business days</strong>.</li>
+          </ol>
+        </li>
+        <li><strong>Backup Purging Timeline:</strong> Once deleted from our live production databases, residual backup copies stored in secure, encrypted cloud disaster-recovery snapshots are overwritten and permanently expunged within <strong>30 to 60 days</strong> in accordance with automated cloud lifecycle routines.</li>
+        <li><strong>Data Portability:</strong> You can export your workout history in structured JSON/CSV format directly from the Settings menu prior to account deletion.</li>
+      </ul>
+
+      <h2>7. Children's Privacy</h2>
       <p>MyoCoach is not directed at children under the age of 13 (or under 16 in certain jurisdictions). We do not knowingly collect personal or health information from minors. If you believe a child has provided us with personal information, please contact us immediately to have the data removed.</p>
 
-      <h2>7. Policy Updates</h2>
+      <h2>8. Policy Updates</h2>
       <p>We may update this Privacy Policy from time to time to reflect feature enhancements, platform updates, or regulatory requirements. Any modifications will be posted directly to this URL (<a href="https://myocoach.app/privacy.html">https://myocoach.app/privacy.html</a>) with an updated revision date.</p>
 
-      <h2>8. Contact Information</h2>
+      <h2>9. Contact Information</h2>
       <p>If you have any questions, feedback, or data privacy requests, you can contact the developer directly:</p>
       <ul>
         <li><strong>Developer:</strong> Pankaj Lalla (MyoCoach)</li>
