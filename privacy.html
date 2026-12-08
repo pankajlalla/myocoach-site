@@ -10,13 +10,25 @@
   <link rel="icon" type="image/png" href="/icon.png">
   <link rel="apple-touch-icon" href="/icon.png">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-65RC7598L8"></script>
+  <!-- Google tag (gtag.js) - Unified MyoCoach Web stream with real-user-only guard -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-65RC7598L8');
+    (function() {
+      var isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      var isBot = navigator.webdriver === true || /HeadlessChrome|PhantomJS|Playwright|Puppeteer|bot|crawler|spider/i.test(navigator.userAgent || '');
+      var isInternal = false;
+      try { isInternal = localStorage.getItem('myocoach_internal_dev') === '1'; } catch (e) {}
+      window['ga-disable-G-V9P1NW8GR1'] = isLocal || isBot || isInternal;
+      if (!window['ga-disable-G-V9P1NW8GR1']) {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-V9P1NW8GR1';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-V9P1NW8GR1');
+      }
+    })();
   </script>
 
   <style>

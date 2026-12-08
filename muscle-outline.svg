@@ -1,217 +1,575 @@
 <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 900">
   <!--
-    Designed to look good on the app's dark background (HomeTab uses #1F1F1F).
-    Muscle groups are grouped by the IDs that the Flutter code colorizes/hides:
-    front: pectoralis, deltoids_front, rectus_abdominis, obliques, biceps, forearms, quadriceps, tibialis
-    back: trapezius, latissimus, lower_back, deltoids_rear, triceps, gluteus, hamstrings, calves
+    MyoCoach Anatomical Muscle Map (ViewBox 0 0 500 900)
+    - Designed for dark surfaces (#12151F / #141721 / #1F1F1F).
+    - Preserves all app muscle group IDs with fill="#E6E6E6" on each <g> so
+      regex-based and helper-based colorization apply cleanly to all child paths.
+    - Front IDs: pectoralis, deltoids_front, rectus_abdominis, obliques,
+      biceps, forearms, quadriceps, tibialis
+    - Back IDs: trapezius, latissimus, lower_back, deltoids_rear,
+      triceps, forearms_back, gluteus, hamstrings, calves
   -->
 
-  <!-- Silhouette fill (behind muscles) -->
-  <g id="silhouette_fill" fill="#111111" stroke="none">
-    <ellipse cx="250" cy="85" rx="34" ry="44" />
-    <path d="M250 130
-      C240 130 230 135 225 140
-      C205 150 175 160 165 180
-      C155 200 160 230 170 250
-      C160 285 160 315 180 340
-      C175 360 170 395 175 420
-      C165 470 170 560 185 620
-      C190 680 192 750 195 810
-      C195 840 195 862 190 875
-      C205 882 220 882 235 875
-      C230 842 230 770 242 705
-      C248 670 248 535 246 440
-      C245 420 248 408 250 405
-      C252 408 255 420 254 440
-      C252 535 252 670 258 705
-      C270 770 270 842 265 875
-      C277 882 292 882 310 875
-      C305 862 305 840 305 810
-      C308 750 310 680 315 620
-      C325 560 330 470 325 420
-      C330 395 325 360 320 340
-      C340 315 340 285 330 250
-      C340 230 345 200 335 180
-      C325 160 295 150 275 140
-      C270 135 260 130 250 130
-      Z" />
-    <path d="M170 190
-      C152 190 138 202 130 220
-      C114 254 104 292 106 330
-      C102 382 108 430 122 472
-      C135 510 150 530 162 540
-      C175 553 194 548 198 534
-      C202 520 192 510 182 506
-      C170 500 166 488 162 472
-      C150 430 145 382 148 330
-      C150 292 160 254 172 226
-      C178 210 180 196 170 190
-      Z" />
-    <path d="M330 190
-      C348 190 362 202 370 220
-      C386 254 396 292 394 330
-      C398 382 392 430 378 472
-      C365 510 350 530 338 540
-      C325 553 306 548 302 534
-      C298 520 308 510 318 506
-      C330 500 334 488 338 472
-      C350 430 355 382 352 330
-      C350 292 340 254 328 226
-      C322 210 320 196 330 190
-      Z" />
+  <!-- Base Silhouette Fill (behind all muscles) -->
+  <g id="silhouette_fill" fill="#0F121B" stroke="none">
+    <path d="M250 24
+      C230 24 217 38 217 60
+      C213 66 213 79 218 85
+      C220 97 226 106 232 113
+      C232 125 229 135 220 142
+      C206 150 184 156 166 164
+      C146 170 134 188 132 212
+      C131 230 134 246 135 256
+      C124 282 118 308 117 330
+      C105 360 96 396 94 434
+      C88 450 84 468 85 484
+      C86 498 92 510 98 511
+      C104 512 108 504 110 492
+      C113 482 117 476 121 468
+      C120 456 116 446 114 436
+      C124 402 138 364 144 334
+      C150 308 158 282 164 256
+      C168 248 173 242 176 238
+      C175 268 178 298 185 326
+      C190 344 190 364 186 382
+      C180 402 173 426 172 454
+      C171 498 176 552 185 606
+      C188 624 187 642 184 660
+      C177 694 176 734 185 772
+      C191 798 194 820 194 838
+      C191 852 183 866 184 876
+      C185 883 212 885 224 878
+      C228 866 226 850 224 838
+      C228 808 236 772 238 734
+      C239 702 234 672 231 650
+      C234 624 240 594 242 556
+      C245 516 246 472 247 438
+      C248 430 249 426 250 426
+      C251 426 252 430 253 438
+      C254 472 255 516 258 556
+      C260 594 266 624 269 650
+      C266 672 261 702 262 734
+      C264 772 272 808 276 838
+      C274 850 272 866 276 878
+      C288 885 315 883 316 876
+      C317 866 309 852 306 838
+      C306 820 309 798 315 772
+      C324 734 323 694 316 660
+      C313 642 312 624 315 606
+      C324 552 329 498 328 454
+      C327 426 320 402 314 382
+      C310 364 310 344 315 326
+      C322 298 325 268 324 238
+      C327 242 332 248 336 256
+      C342 282 350 308 356 334
+      C362 364 376 402 386 436
+      C384 446 380 456 379 468
+      C383 476 387 482 390 492
+      C392 504 396 512 402 511
+      C408 510 414 498 415 484
+      C416 468 412 450 406 434
+      C404 396 395 360 383 330
+      C382 308 376 282 365 256
+      C366 246 369 230 368 212
+      C366 188 354 170 334 164
+      C316 156 294 150 280 142
+      C271 135 268 125 268 113
+      C274 106 280 97 282 85
+      C287 79 287 66 283 60
+      C283 38 270 24 250 24 Z" />
   </g>
 
-  <!-- BACK MUSCLES -->
-  <g id="back_view" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- POSTERIOR (BACK) VIEW -->
+  <g id="back_view" fill="none" stroke="#0B0E16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Posterior anatomical landmarks (occiput, spine, scapulae, knees, Achilles) -->
+    <g id="back_landmarks" fill="none" stroke="#5E6A88" stroke-width="1.6" stroke-opacity="0.45">
+      <!-- Occipital / hairline curve & C7 -->
+      <path d="M225 96 C236 105, 264 105, 275 96" />
+      <path d="M244 134 C248 136, 252 136, 256 134" />
+      <!-- Central spinal furrow -->
+      <path d="M250 148 L250 418" stroke-opacity="0.32" />
+      <!-- Scapular spine hints -->
+      <path d="M214 196 C198 192, 182 184, 174 176" stroke-opacity="0.35" />
+      <path d="M286 196 C302 192, 318 184, 326 176" stroke-opacity="0.35" />
+      <!-- Olecranon (elbow) & wrist creases -->
+      <path d="M120 326 C126 330, 134 328, 138 323" />
+      <path d="M380 326 C374 330, 366 328, 362 323" />
+      <!-- Popliteal (back of knee) creases -->
+      <path d="M188 648 C202 643, 218 644, 228 649" />
+      <path d="M312 648 C298 643, 282 644, 272 649" />
+      <!-- Achilles tendons & heel contour -->
+      <path d="M207 788 L209 848" />
+      <path d="M293 788 L291 848" />
+      <path d="M192 856 C202 864, 214 864, 222 856" stroke-opacity="0.38" />
+      <path d="M308 856 C298 864, 286 864, 278 856" stroke-opacity="0.38" />
+    </g>
+
+    <!-- Trapezius (Upper, Middle & Lower Traps + Rhomboid Region) -->
     <g id="trapezius" fill="#E6E6E6">
-      <path d="M250 150 C232 150 218 160 210 175 C198 198 205 220 222 235 L250 255 L278 235 C295 220 302 198 290 175 C282 160 268 150 250 150 Z" />
-      <path d="M250 165 L232 188 L250 208 L268 188 Z" />
+      <!-- Left Trap -->
+      <path d="M248 134
+        C239 134 231 139 224 146
+        C209 156 189 162 174 168
+        C174 182 184 196 198 208
+        C212 222 224 246 234 276
+        C240 294 245 305 248 308
+        L248 134 Z" />
+      <!-- Right Trap -->
+      <path d="M252 134
+        C261 134 269 139 276 146
+        C291 156 311 162 326 168
+        C326 182 316 196 302 208
+        C288 222 276 246 266 276
+        C260 294 255 305 252 308
+        L252 134 Z" />
+      <!-- Inner fiber & shading overlays -->
+      <path d="M246 156 C230 164, 212 172, 192 178" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M254 156 C270 164, 288 172, 308 178" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M246 196 C232 202, 222 212, 218 224" fill="none" stroke="#0B0E16" stroke-width="1.3" stroke-opacity="0.40" />
+      <path d="M254 196 C268 202, 278 212, 282 224" fill="none" stroke="#0B0E16" stroke-width="1.3" stroke-opacity="0.40" />
+      <path d="M245 142 C234 150, 216 158, 196 165 C216 164, 234 156, 245 148 Z" fill="#FFFFFF" fill-opacity="0.12" stroke="none" />
+      <path d="M255 142 C266 150, 284 158, 304 165 C284 164, 266 156, 255 148 Z" fill="#FFFFFF" fill-opacity="0.12" stroke="none" />
     </g>
 
+    <!-- Posterior Deltoids -->
     <g id="deltoids_rear" fill="#E6E6E6">
-      <path d="M176 186 C155 186 138 203 138 226 C138 252 160 270 186 266 C198 246 197 208 176 186 Z" />
-      <path d="M324 186 C345 186 362 203 362 226 C362 252 340 270 314 266 C302 246 303 208 324 186 Z" />
+      <path d="M170 168
+        C152 173 139 187 136 208
+        C135 226 138 241 148 251
+        C160 245 170 232 176 216
+        C181 200 180 182 170 168 Z" />
+      <path d="M330 168
+        C348 173 361 187 364 208
+        C365 226 362 241 352 251
+        C340 245 330 232 324 216
+        C319 200 320 182 330 168 Z" />
+      <path d="M164 176 C155 192, 152 212, 154 234" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M336 176 C345 192, 348 212, 346 234" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M164 174 C150 180, 142 194, 141 212 C148 198, 156 186, 166 180 Z" fill="#FFFFFF" fill-opacity="0.12" stroke="none" />
+      <path d="M336 174 C350 180, 358 194, 359 212 C352 198, 344 186, 334 180 Z" fill="#FFFFFF" fill-opacity="0.12" stroke="none" />
     </g>
 
+    <!-- Latissimus Dorsi & Teres Major -->
     <g id="latissimus" fill="#E6E6E6">
-      <path d="M232 245 C212 255 198 280 194 314 C190 350 202 392 230 420 C244 382 246 300 242 260 C240 248 238 244 232 245 Z" />
-      <path d="M268 245 C288 255 302 280 306 314 C310 350 298 392 270 420 C256 382 254 300 258 260 C260 248 262 244 268 245 Z" />
+      <!-- Left Lat -->
+      <path d="M198 214
+        C185 216 176 226 176 242
+        C177 272 181 304 189 332
+        C194 352 204 374 220 384
+        C230 374 238 352 244 322
+        C246 312 244 302 238 286
+        C226 254 214 230 198 214 Z" />
+      <!-- Right Lat -->
+      <path d="M302 214
+        C315 216 324 226 324 242
+        C323 272 319 304 311 332
+        C306 352 296 374 280 384
+        C270 374 262 352 256 322
+        C254 312 256 302 262 286
+        C274 254 286 230 302 214 Z" />
+      <!-- Teres major & lat fiber striations -->
+      <path d="M180 236 C194 238, 206 242, 216 250" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M320 236 C306 238, 294 242, 284 250" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M184 264 C198 278, 212 298, 224 328" fill="none" stroke="#0B0E16" stroke-width="1.2" stroke-opacity="0.35" />
+      <path d="M316 264 C302 278, 288 298, 276 328" fill="none" stroke="#0B0E16" stroke-width="1.2" stroke-opacity="0.35" />
+      <path d="M190 298 C202 312, 212 332, 218 358" fill="none" stroke="#0B0E16" stroke-width="1.2" stroke-opacity="0.35" />
+      <path d="M310 298 C298 312, 288 332, 282 358" fill="none" stroke="#0B0E16" stroke-width="1.2" stroke-opacity="0.35" />
+      <path d="M184 242 C184 266, 188 294, 195 318 C194 290, 192 264, 194 244 Z" fill="#FFFFFF" fill-opacity="0.10" stroke="none" />
+      <path d="M316 242 C316 266, 312 294, 305 318 C306 290, 308 264, 306 244 Z" fill="#FFFFFF" fill-opacity="0.10" stroke="none" />
     </g>
 
+    <!-- Lower Back (Erector Spinae) -->
     <g id="lower_back" fill="#E6E6E6">
-      <path d="M230 360 C214 370 208 392 214 412 C220 430 236 442 250 442 C264 442 280 430 286 412 C292 392 286 370 270 360 C262 392 238 392 230 360 Z" />
-      <path d="M250 372 C242 372 236 380 236 390 C236 402 242 410 250 410 C258 410 264 402 264 390 C264 380 258 372 250 372 Z" />
+      <path d="M247 322
+        C237 326 226 342 220 364
+        C217 378 219 392 226 401
+        C234 404 242 404 247 401
+        L247 322 Z" />
+      <path d="M253 322
+        C263 326 274 342 280 364
+        C283 378 281 392 274 401
+        C266 404 258 404 253 401
+        L253 322 Z" />
+      <path d="M236 344 C232 362, 232 380, 236 396" fill="none" stroke="#0B0E16" stroke-width="1.2" stroke-opacity="0.40" />
+      <path d="M264 344 C268 362, 268 380, 264 396" fill="none" stroke="#0B0E16" stroke-width="1.2" stroke-opacity="0.40" />
     </g>
 
+    <!-- Triceps Brachii (Lateral & Long Heads) -->
     <g id="triceps" fill="#E6E6E6">
-      <ellipse cx="132" cy="312" rx="22" ry="42" />
-      <ellipse cx="368" cy="312" rx="22" ry="42" />
+      <!-- Left Tricep -->
+      <path d="M144 248
+        C133 262 126 282 125 302
+        C125 314 128 322 134 325
+        C140 322 146 312 152 296
+        C158 280 162 262 162 246
+        C156 244 150 245 144 248 Z" />
+      <!-- Right Tricep -->
+      <path d="M356 248
+        C367 262 374 282 375 302
+        C375 314 372 322 366 325
+        C360 322 354 312 348 296
+        C342 280 338 262 338 246
+        C344 244 350 245 356 248 Z" />
+      <!-- Triceps horseshoe cleft -->
+      <path d="M135 312 C136 294, 142 276, 148 264 C150 278, 146 298, 139 312" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.48" />
+      <path d="M365 312 C364 294, 358 276, 352 264 C350 278, 354 298, 361 312" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.48" />
     </g>
 
+    <!-- Posterior Forearms (Extensors & Brachioradialis) -->
+    <g id="forearms_back" fill="#E6E6E6">
+      <path d="M122 334
+        C110 356 102 384 99 412
+        C98 422 99 429 104 432
+        C109 432 114 426 118 414
+        C126 390 135 364 139 340
+        C135 334 128 332 122 334 Z" />
+      <path d="M378 334
+        C390 356 398 384 401 412
+        C402 422 401 429 396 432
+        C391 432 386 426 382 414
+        C374 390 365 364 361 340
+        C365 334 372 332 378 334 Z" />
+      <path d="M126 346 C120 368, 112 394, 106 420" fill="none" stroke="#0B0E16" stroke-width="1.3" stroke-opacity="0.42" />
+      <path d="M374 346 C380 368, 388 394, 394 420" fill="none" stroke="#0B0E16" stroke-width="1.3" stroke-opacity="0.42" />
+    </g>
+
+    <!-- Gluteus (Maximus & Medius) -->
     <g id="gluteus" fill="#E6E6E6">
-      <path d="M248 430 C228 425 205 433 194 452 C182 474 188 504 210 520 C228 534 246 527 248 507 C250 487 250 454 248 430 Z" />
-      <path d="M252 430 C272 425 295 433 306 452 C318 474 312 504 290 520 C272 534 254 527 252 507 C250 487 250 454 252 430 Z" />
+      <path d="M214 406
+        C194 408 180 422 177 444
+        C174 472 179 498 194 510
+        C212 516 234 510 247 496
+        L247 424
+        C238 412 226 406 214 406 Z" />
+      <path d="M286 406
+        C306 408 320 422 323 444
+        C326 472 321 498 306 510
+        C288 516 266 510 253 496
+        L253 424
+        C262 412 274 406 286 406 Z" />
+      <!-- Glute medius shelf & maximus curve -->
+      <path d="M184 446 C198 438, 218 436, 236 444" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.42" />
+      <path d="M316 446 C302 438, 282 436, 264 444" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.42" />
+      <path d="M192 432 C186 448, 186 470, 196 488 C194 468, 196 448, 206 434 Z" fill="#FFFFFF" fill-opacity="0.10" stroke="none" />
+      <path d="M308 432 C314 448, 314 470, 304 488 C306 468, 304 448, 294 434 Z" fill="#FFFFFF" fill-opacity="0.10" stroke="none" />
     </g>
 
+    <!-- Hamstrings (Biceps Femoris & Semitendinosus) -->
     <g id="hamstrings" fill="#E6E6E6">
-      <path d="M205 520 C192 550 192 610 205 655 C216 690 238 694 248 670 C258 642 258 560 248 532 C238 508 216 500 205 520 Z" />
-      <path d="M295 520 C308 550 308 610 295 655 C284 690 262 694 252 670 C242 642 242 560 252 532 C262 508 284 500 295 520 Z" />
+      <path d="M182 514
+        C177 546 180 588 188 624
+        C192 636 198 642 208 642
+        C218 642 226 634 230 620
+        C238 588 242 548 242 512
+        C226 520 202 522 182 514 Z" />
+      <path d="M318 514
+        C323 546 320 588 312 624
+        C308 636 302 642 292 642
+        C282 642 274 634 270 620
+        C262 588 258 548 258 512
+        C274 520 298 522 318 514 Z" />
+      <!-- Hamstring head division -->
+      <path d="M210 524 C208 560, 208 598, 210 634" fill="none" stroke="#0B0E16" stroke-width="1.5" stroke-opacity="0.48" />
+      <path d="M290 524 C292 560, 292 598, 290 634" fill="none" stroke="#0B0E16" stroke-width="1.5" stroke-opacity="0.48" />
+      <path d="M192 532 C188 560, 190 590, 196 616 C196 588, 196 558, 202 534 Z" fill="#FFFFFF" fill-opacity="0.09" stroke="none" />
+      <path d="M308 532 C312 560, 310 590, 304 616 C304 588, 304 558, 298 534 Z" fill="#FFFFFF" fill-opacity="0.09" stroke="none" />
     </g>
 
+    <!-- Calves (Gastrocnemius & Soleus) -->
     <g id="calves" fill="#E6E6E6">
-      <path d="M214 688 C202 720 202 782 214 818 C226 852 244 848 248 812 C252 776 252 716 242 692 C234 672 220 672 214 688 Z" />
-      <path d="M286 688 C298 720 298 782 286 818 C274 852 256 848 252 812 C248 776 248 716 258 692 C266 672 280 672 286 688 Z" />
+      <path d="M188 666
+        C180 694 180 732 188 764
+        C194 786 202 806 206 824
+        C209 826 212 826 214 822
+        C218 802 228 780 233 756
+        C238 726 236 692 227 666
+        C215 658 199 658 188 666 Z" />
+      <path d="M312 666
+        C320 694 320 732 312 764
+        C306 786 298 806 294 824
+        C291 826 288 826 286 822
+        C282 802 272 780 267 756
+        C262 726 264 692 273 666
+        C285 658 301 658 312 666 Z" />
+      <!-- Gastrocnemius medial/lateral split -->
+      <path d="M208 668 L208 738 M194 756 C202 742, 208 738, 208 738 C208 738, 214 742, 224 758" fill="none" stroke="#0B0E16" stroke-width="1.5" stroke-opacity="0.48" />
+      <path d="M292 668 L292 738 M306 756 C298 742, 292 738, 292 738 C292 738, 286 742, 276 758" fill="none" stroke="#0B0E16" stroke-width="1.5" stroke-opacity="0.48" />
+      <path d="M222 676 C228 696, 228 722, 222 742 C222 720, 222 698, 216 678 Z" fill="#FFFFFF" fill-opacity="0.10" stroke="none" />
+      <path d="M278 676 C272 696, 272 722, 278 742 C278 720, 278 698, 284 678 Z" fill="#FFFFFF" fill-opacity="0.10" stroke="none" />
     </g>
   </g>
 
-  <!-- FRONT MUSCLES -->
-  <g id="front_view" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- ANTERIOR (FRONT) VIEW -->
+  <g id="front_view" fill="none" stroke="#0B0E16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Anterior anatomical landmarks (jaw, neck, clavicles, kneecaps, shins, ankles) -->
+    <g id="front_landmarks" fill="none" stroke="#5E6A88" stroke-width="1.6" stroke-opacity="0.45">
+      <!-- Jawline & chin -->
+      <path d="M223 88 C227 104, 238 117, 250 118 C262 117, 273 104, 277 88" />
+      <!-- Sternocleidomastoid (neck V) & upper trap shoulder slopes -->
+      <path d="M232 116 L247 154 M268 116 L253 154" stroke-opacity="0.35" />
+      <path d="M225 138 C212 149, 194 156, 174 164" stroke-opacity="0.32" />
+      <path d="M275 138 C288 149, 306 156, 326 164" stroke-opacity="0.32" />
+      <!-- Clavicles (collarbones) -->
+      <path d="M244 156 C224 156, 200 158, 178 166" />
+      <path d="M256 156 C276 156, 300 158, 322 166" />
+      <!-- Anterior elbow creases -->
+      <path d="M122 328 C128 332, 136 330, 141 325" />
+      <path d="M378 328 C372 332, 364 330, 359 325" />
+      <!-- Kneecaps (Patella) -->
+      <path d="M198 626 C204 620, 216 620, 222 626 C224 638, 218 648, 210 649 C202 648, 196 638, 198 626 Z" />
+      <path d="M302 626 C296 620, 284 620, 278 626 C276 638, 282 648, 290 649 C298 648, 304 638, 302 626 Z" />
+      <!-- Tibia shin bone & ankle malleoli -->
+      <path d="M214 664 C216 716, 214 770, 210 822" stroke-opacity="0.34" />
+      <path d="M286 664 C284 716, 286 770, 290 822" stroke-opacity="0.34" />
+      <path d="M196 838 C204 844, 214 844, 222 838" stroke-opacity="0.35" />
+      <path d="M304 838 C296 844, 286 844, 278 838" stroke-opacity="0.35" />
+    </g>
+
+    <!-- Anterior & Lateral Deltoids -->
     <g id="deltoids_front" fill="#E6E6E6">
-      <path d="M176 186 C154 186 136 204 136 228 C136 255 160 274 188 268 C200 248 198 210 176 186 Z" />
-      <path d="M324 186 C346 186 364 204 364 228 C364 255 340 274 312 268 C300 248 302 210 324 186 Z" />
+      <path d="M172 168
+        C152 172 138 187 136 208
+        C135 227 139 243 148 251
+        C158 242 166 226 172 206
+        C176 190 176 177 172 168 Z" />
+      <path d="M328 168
+        C348 172 362 187 364 208
+        C365 227 361 243 352 251
+        C342 242 334 226 328 206
+        C324 190 324 177 328 168 Z" />
+      <!-- Anterior/lateral deltoid seam -->
+      <path d="M156 176 C148 194, 146 216, 148 238" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M344 176 C352 194, 354 216, 352 238" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M164 174 C150 180, 142 194, 141 214 C148 198, 156 186, 166 180 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="none" />
+      <path d="M336 174 C350 180, 358 194, 359 214 C352 198, 344 186, 334 180 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="none" />
     </g>
 
+    <!-- Pectoralis Major -->
     <g id="pectoralis" fill="#E6E6E6">
-      <path d="M245 205 C225 193 200 195 182 212 C166 228 168 258 190 282 C210 304 234 298 245 282 C248 252 248 224 245 205 Z" />
-      <path d="M255 205 C275 193 300 195 318 212 C334 228 332 258 310 282 C290 304 266 298 255 282 C252 252 252 224 255 205 Z" />
-      <path d="M250 214 C242 214 236 222 236 232 C236 244 242 252 250 252 C258 252 264 244 264 232 C264 222 258 214 250 214 Z" />
+      <!-- Left Pec -->
+      <path d="M246 176
+        C224 169 198 170 180 179
+        C173 196 170 215 170 232
+        C176 248 194 257 218 256
+        C234 255 244 248 247 238
+        L247 176 Z" />
+      <!-- Right Pec -->
+      <path d="M254 176
+        C276 169 302 170 320 179
+        C327 196 330 215 330 232
+        C324 248 306 257 282 256
+        C266 255 256 248 253 238
+        L253 176 Z" />
+      <!-- Clavicular/sternal pec division & fiber contour -->
+      <path d="M244 196 C220 200, 194 208, 174 220" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.42" />
+      <path d="M256 196 C280 200, 306 208, 326 220" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.42" />
+      <!-- Upper pec highlight & lower pec bevel -->
+      <path d="M242 180 C220 174, 198 176, 184 184 C202 182, 224 184, 242 190 Z" fill="#FFFFFF" fill-opacity="0.12" stroke="none" />
+      <path d="M258 180 C280 174, 302 176, 316 184 C298 182, 276 184, 258 190 Z" fill="#FFFFFF" fill-opacity="0.12" stroke="none" />
+      <path d="M174 234 C188 250, 224 254, 244 240 C226 248, 192 246, 174 234 Z" fill="#000000" fill-opacity="0.16" stroke="none" />
+      <path d="M326 234 C312 250, 276 254, 256 240 C274 248, 308 246, 326 234 Z" fill="#000000" fill-opacity="0.16" stroke="none" />
     </g>
 
+    <!-- Biceps Brachii -->
     <g id="biceps" fill="#E6E6E6">
-      <ellipse cx="130" cy="300" rx="20" ry="40" />
-      <ellipse cx="370" cy="300" rx="20" ry="40" />
+      <path d="M144 250
+        C133 264 128 282 128 300
+        C128 312 132 320 137 322
+        C144 318 152 306 157 290
+        C161 274 162 258 159 246
+        C154 246 148 247 144 250 Z" />
+      <path d="M356 250
+        C367 264 372 282 372 300
+        C372 312 368 320 363 322
+        C356 318 348 306 343 290
+        C339 274 338 258 341 246
+        C346 246 352 247 356 250 Z" />
+      <!-- Short/long head seam -->
+      <path d="M150 256 C146 276, 142 296, 138 314" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M350 256 C354 276, 358 296, 362 314" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M142 260 C135 276, 133 294, 135 306 C137 292, 140 276, 145 262 Z" fill="#FFFFFF" fill-opacity="0.12" stroke="none" />
+      <path d="M358 260 C365 276, 367 294, 365 306 C363 292, 360 276, 355 262 Z" fill="#FFFFFF" fill-opacity="0.12" stroke="none" />
     </g>
 
+    <!-- Anterior Forearms (Flexors & Brachioradialis) -->
     <g id="forearms" fill="#E6E6E6">
-      <ellipse cx="122" cy="420" rx="18" ry="62" />
-      <ellipse cx="378" cy="420" rx="18" ry="62" />
+      <path d="M122 334
+        C110 356 102 384 99 412
+        C98 422 99 429 104 432
+        C109 432 114 426 118 414
+        C126 390 135 364 139 340
+        C135 334 128 332 122 334 Z" />
+      <path d="M378 334
+        C390 356 398 384 401 412
+        C402 422 401 429 396 432
+        C391 432 386 426 382 414
+        C374 390 365 364 361 340
+        C365 334 372 332 378 334 Z" />
+      <path d="M124 344 C118 368, 110 394, 105 420" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.42" />
+      <path d="M376 344 C382 368, 390 394, 395 420" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.42" />
+      <path d="M120 342 C112 362, 107 386, 104 406 C108 388, 114 366, 122 348 Z" fill="#FFFFFF" fill-opacity="0.10" stroke="none" />
+      <path d="M380 342 C388 362, 393 386, 396 406 C392 388, 386 366, 378 348 Z" fill="#FFFFFF" fill-opacity="0.10" stroke="none" />
     </g>
 
+    <!-- Rectus Abdominis (Sculpted 8-segment abdominal wall) -->
     <g id="rectus_abdominis" fill="#E6E6E6">
-      <rect x="215" y="270" width="32" height="34" rx="12" ry="12" />
-      <rect x="253" y="270" width="32" height="34" rx="12" ry="12" />
-      <rect x="215" y="312" width="32" height="34" rx="12" ry="12" />
-      <rect x="253" y="312" width="32" height="34" rx="12" ry="12" />
-      <rect x="215" y="354" width="32" height="34" rx="12" ry="12" />
-      <rect x="253" y="354" width="32" height="34" rx="12" ry="12" />
-      <rect x="215" y="396" width="32" height="34" rx="12" ry="12" />
-      <rect x="253" y="396" width="32" height="34" rx="12" ry="12" />
-      <path d="M250 262 C230 262 214 274 214 292 L214 408 C214 426 230 440 250 440 C270 440 286 426 286 408 L286 292 C286 274 270 262 250 262 Z" fill="none" />
+      <!-- Row 1 (Upper) -->
+      <path d="M247 260 C236 262, 224 265, 217 271 C216 280, 218 289, 223 294 C232 296, 242 295, 247 292 Z" />
+      <path d="M253 260 C264 262, 276 265, 283 271 C284 280, 282 289, 277 294 C268 296, 258 295, 253 292 Z" />
+      <!-- Row 2 (Upper-Mid) -->
+      <path d="M247 298 C236 300, 224 299, 218 304 C217 314, 218 324, 223 330 C232 332, 242 331, 247 328 Z" />
+      <path d="M253 298 C264 300, 276 299, 282 304 C283 314, 282 324, 277 330 C268 332, 258 331, 253 328 Z" />
+      <!-- Row 3 (Lower-Mid) -->
+      <path d="M247 335 C236 337, 225 336, 220 341 C219 351, 221 362, 226 367 C234 369, 242 368, 247 365 Z" />
+      <path d="M253 335 C264 337, 275 336, 280 341 C281 351, 279 362, 274 367 C266 369, 258 368, 253 365 Z" />
+      <!-- Row 4 (Lower V-taper) -->
+      <path d="M247 372 C237 374, 228 373, 224 378 C224 393, 232 410, 247 418 Z" />
+      <path d="M253 372 C263 374, 272 373, 276 378 C276 393, 268 410, 253 418 Z" />
+      <!-- Subtle top-ridge highlights on ab segments -->
+      <path d="M222 272 C228 268, 238 266, 244 266" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.20" />
+      <path d="M278 272 C272 268, 262 266, 256 266" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.20" />
+      <path d="M222 306 C228 304, 238 303, 244 303" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.20" />
+      <path d="M278 306 C272 304, 262 303, 256 303" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.20" />
+      <path d="M224 343 C230 341, 238 340, 244 340" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.20" />
+      <path d="M276 343 C270 341, 262 340, 256 340" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.20" />
     </g>
 
+    <!-- Obliques & Serratus Anterior -->
     <g id="obliques" fill="#E6E6E6">
-      <path d="M205 252 C190 275 184 308 188 342 C192 384 206 418 228 438 C236 410 236 304 228 270 C224 256 214 246 205 252 Z" />
-      <path d="M295 252 C310 275 316 308 312 342 C308 384 294 418 272 438 C264 410 264 304 272 270 C276 256 286 246 295 252 Z" />
+      <path d="M180 258
+        C180 286 184 316 190 344
+        C194 364 192 384 186 402
+        C198 414 214 422 232 422
+        C222 402 216 378 214 346
+        C212 314 211 284 211 264
+        C200 262 188 260 180 258 Z" />
+      <path d="M320 258
+        C320 286 316 316 310 344
+        C306 364 308 384 314 402
+        C302 414 286 422 268 422
+        C278 402 284 378 286 346
+        C288 314 289 284 289 264
+        C300 262 312 260 320 258 Z" />
+      <!-- Serratus finger contours & oblique sweep -->
+      <path d="M186 276 L204 282 M188 292 L205 298 M190 308 L206 314" fill="none" stroke="#0B0E16" stroke-width="1.3" stroke-opacity="0.42" />
+      <path d="M314 276 L296 282 M312 292 L295 298 M310 308 L294 314" fill="none" stroke="#0B0E16" stroke-width="1.3" stroke-opacity="0.42" />
+      <path d="M196 344 C202 368, 208 392, 222 412" fill="none" stroke="#0B0E16" stroke-width="1.3" stroke-opacity="0.40" />
+      <path d="M304 344 C298 368, 292 392, 278 412" fill="none" stroke="#0B0E16" stroke-width="1.3" stroke-opacity="0.40" />
     </g>
 
+    <!-- Quadriceps (Vastus Lateralis, Rectus Femoris, Vastus Medialis VMO) -->
     <g id="quadriceps" fill="#E6E6E6">
-      <path d="M202 438 C190 470 190 560 202 620 C214 680 236 682 246 650 C258 610 258 500 246 454 C236 418 214 414 202 438 Z" />
-      <path d="M298 438 C310 470 310 560 298 620 C286 680 264 682 254 650 C242 610 242 500 254 454 C264 418 286 414 298 438 Z" />
+      <path d="M178 432
+        C173 476 176 534 185 592
+        C188 608 194 616 204 616
+        C216 616 226 608 232 594
+        C239 568 242 522 242 468
+        C239 448 234 434 226 426
+        C210 422 192 424 178 432 Z" />
+      <path d="M322 432
+        C327 476 324 534 315 592
+        C312 608 306 616 296 616
+        C284 616 274 608 268 594
+        C261 568 258 522 258 468
+        C261 448 266 434 274 426
+        C290 422 308 424 322 432 Z" />
+      <!-- Quad head separations (Lateralis / Rectus Femoris / VMO teardrop) -->
+      <path d="M190 456 C192 504, 195 554, 199 606" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M310 456 C308 504, 305 554, 301 606" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M222 444 C218 494, 215 546, 214 606" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M278 444 C282 494, 285 546, 286 606" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M236 534 C228 552, 222 574, 220 598" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <path d="M264 534 C272 552, 278 574, 280 598" fill="none" stroke="#0B0E16" stroke-width="1.4" stroke-opacity="0.45" />
+      <!-- Quad highlights -->
+      <path d="M204 446 C202 490, 202 536, 206 578 C208 536, 208 490, 210 448 Z" fill="#FFFFFF" fill-opacity="0.11" stroke="none" />
+      <path d="M296 446 C298 490, 298 536, 294 578 C292 536, 292 490, 290 448 Z" fill="#FFFFFF" fill-opacity="0.11" stroke="none" />
     </g>
 
+    <!-- Tibialis Anterior -->
     <g id="tibialis" fill="#E6E6E6">
-      <path d="M215 662 C204 700 204 780 215 820 C226 852 242 848 246 812 C250 776 250 700 242 670 C236 648 222 646 215 662 Z" />
-      <path d="M285 662 C296 700 296 780 285 820 C274 852 258 848 254 812 C250 776 250 700 258 670 C264 648 278 646 285 662 Z" />
+      <path d="M188 666
+        C181 698 182 738 188 776
+        C192 796 196 812 199 818
+        C204 818 208 810 210 794
+        C212 758 212 712 208 668
+        C202 662 194 662 188 666 Z" />
+      <path d="M312 666
+        C319 698 318 738 312 776
+        C308 796 304 812 301 818
+        C296 818 292 810 290 794
+        C288 758 288 712 292 668
+        C298 662 306 662 312 666 Z" />
+      <path d="M196 676 C194 714, 195 754, 199 794" fill="none" stroke="#0B0E16" stroke-width="1.2" stroke-opacity="0.40" />
+      <path d="M304 676 C306 714, 305 754, 301 794" fill="none" stroke="#0B0E16" stroke-width="1.2" stroke-opacity="0.40" />
     </g>
   </g>
 
-  <!-- Silhouette outline drawn on top so borders stay crisp -->
-  <g fill="none" stroke="#D0D0D0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse id="head_outline" cx="250" cy="85" rx="34" ry="44" />
-
-    <!-- Torso + legs (slightly separated thighs) -->
-    <path id="body_outline" d="M250 130
-      C240 130 230 135 225 140
-      C205 150 175 160 165 180
-      C155 200 160 230 170 250
-      C160 285 160 315 180 340
-      C175 360 170 395 175 420
-      C165 470 170 560 185 620
-      C190 680 192 750 195 810
-      C195 840 195 862 190 875
-      C205 882 220 882 235 875
-      C230 842 230 770 242 705
-      C248 670 248 535 246 440
-      C245 420 248 408 250 405
-      C252 408 255 420 254 440
-      C252 535 252 670 258 705
-      C270 770 270 842 265 875
-      C277 882 292 882 310 875
-      C305 862 305 840 305 810
-      C308 750 310 680 315 620
-      C325 560 330 470 325 420
-      C330 395 325 360 320 340
-      C340 315 340 285 330 250
-      C340 230 345 200 335 180
-      C325 160 295 150 275 140
-      C270 135 260 130 250 130
-      Z" />
-
-    <!-- Arms (kept slightly away from torso to match reference style) -->
-    <path id="arm_outline_left" d="M170 190
-      C152 190 138 202 130 220
-      C114 254 104 292 106 330
-      C102 382 108 430 122 472
-      C135 510 150 530 162 540
-      C175 553 194 548 198 534
-      C202 520 192 510 182 506
-      C170 500 166 488 162 472
-      C150 430 145 382 148 330
-      C150 292 160 254 172 226
-      C178 210 180 196 170 190
-      Z" />
-
-    <path id="arm_outline_right" d="M330 190
-      C348 190 362 202 370 220
-      C386 254 396 292 394 330
-      C398 382 392 430 378 472
-      C365 510 350 530 338 540
-      C325 553 306 548 302 534
-      C298 520 308 510 318 506
-      C330 500 334 488 338 472
-      C350 430 355 382 352 330
-      C350 292 340 254 328 226
-      C322 210 320 196 330 190
-      Z" />
+  <!-- Crisp Outer Silhouette Outline (drawn on top) -->
+  <g id="silhouette_outline" fill="none" stroke="#596482" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 24
+      C230 24 217 38 217 60
+      C213 66 213 79 218 85
+      C220 97 226 106 232 113
+      C232 125 229 135 220 142
+      C206 150 184 156 166 164
+      C146 170 134 188 132 212
+      C131 230 134 246 135 256
+      C124 282 118 308 117 330
+      C105 360 96 396 94 434
+      C88 450 84 468 85 484
+      C86 498 92 510 98 511
+      C104 512 108 504 110 492
+      C113 482 117 476 121 468
+      C120 456 116 446 114 436
+      C124 402 138 364 144 334
+      C150 308 158 282 164 256
+      C168 248 173 242 176 238
+      C175 268 178 298 185 326
+      C190 344 190 364 186 382
+      C180 402 173 426 172 454
+      C171 498 176 552 185 606
+      C188 624 187 642 184 660
+      C177 694 176 734 185 772
+      C191 798 194 820 194 838
+      C191 852 183 866 184 876
+      C185 883 212 885 224 878
+      C228 866 226 850 224 838
+      C228 808 236 772 238 734
+      C239 702 234 672 231 650
+      C234 624 240 594 242 556
+      C245 516 246 472 247 438
+      C248 430 249 426 250 426
+      C251 426 252 430 253 438
+      C254 472 255 516 258 556
+      C260 594 266 624 269 650
+      C266 672 261 702 262 734
+      C264 772 272 808 276 838
+      C274 850 272 866 276 878
+      C288 885 315 883 316 876
+      C317 866 309 852 306 838
+      C306 820 309 798 315 772
+      C324 734 323 694 316 660
+      C313 642 312 624 315 606
+      C324 552 329 498 328 454
+      C327 426 320 402 314 382
+      C310 364 310 344 315 326
+      C322 298 325 268 324 238
+      C327 242 332 248 336 256
+      C342 282 350 308 356 334
+      C362 364 376 402 386 436
+      C384 446 380 456 379 468
+      C383 476 387 482 390 492
+      C392 504 396 512 402 511
+      C408 510 414 498 415 484
+      C416 468 412 450 406 434
+      C404 396 395 360 383 330
+      C382 308 376 282 365 256
+      C366 246 369 230 368 212
+      C366 188 354 170 334 164
+      C316 156 294 150 280 142
+      C271 135 268 125 268 113
+      C274 106 280 97 282 85
+      C287 79 287 66 283 60
+      C283 38 270 24 250 24 Z" />
   </g>
 </svg>

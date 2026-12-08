@@ -2,14 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V9P1NW8GR1"></script>
+  <!-- Google tag (gtag.js) - Real-user-only guard -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-V9P1NW8GR1');
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('internal') === '1') {
+        try { localStorage.setItem('myocoach_internal_dev', '1'); } catch (e) {}
+      } else if (params.get('internal') === '0') {
+        try { localStorage.removeItem('myocoach_internal_dev'); } catch (e) {}
+      }
+      var isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      var isBot = navigator.webdriver === true || /HeadlessChrome|PhantomJS|Playwright|Puppeteer|bot|crawler|spider/i.test(navigator.userAgent || '');
+      var isInternal = false;
+      try { isInternal = localStorage.getItem('myocoach_internal_dev') === '1'; } catch (e) {}
+      window['ga-disable-G-V9P1NW8GR1'] = isLocal || isBot || isInternal;
+      if (!window['ga-disable-G-V9P1NW8GR1']) {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-V9P1NW8GR1';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-V9P1NW8GR1');
+      }
+    })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MyoCoach - #1 Muscle Recovery &amp; Strength Workout Tracker for Android</title>
@@ -58,7 +75,7 @@
     "operatingSystem": "Android 8.0 and up",
     "applicationCategory": "HealthApplication",
     "applicationSubCategory": "Fitness & Workout Tracker",
-    "softwareVersion": "1.0.22",
+    "softwareVersion": "1.0.28",
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "4.9",
@@ -79,6 +96,8 @@
       "Rapid two-tap set and rep logger with auto-starting rest timers",
       "Single-tap equipment filter chips (Barbell, Dumbbell, Machine, Cable, Bodyweight)",
       "Progressive overload & estimated One-Rep Max (1RM) charts",
+      "1-Tap Strong & Hevy CSV workout history importer with zero paywalls",
+      "Free unlimited workout routines and customizable training splits",
       "100% offline functionality without cellular or Wi-Fi connectivity"
     ],
     "screenshot": [
@@ -517,15 +536,18 @@
             <span>Live on Google Play Store</span>
           </div>
           <h1>Smarter Lifts. <br><span class="gradient-text">Zero Guesswork.</span></h1>
+          <div class="trust-badges" style="margin-bottom: 16px;">
+            <div class="trust-item" style="background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.3); padding: 6px 12px; border-radius: 999px; color: #E2E8F0;"><span>⚡</span> Migrate from Strong or Hevy in 30s &bull; Lose Zero History</div>
+          </div>
           <p class="hero-sub">
-            The #1 muscle recovery workout logger for Android. Track sets, calculate dynamic muscle fatigue with visual anatomical heatmaps, and optimize progressive overload without overtraining.
+            The free, unlimited Strong &amp; Hevy alternative for Android. Import your full CSV history in 1 tap, create unlimited custom routines without a 4-routine paywall, and track real-time muscle recovery heatmaps offline.
           </p>
 
           <div class="trust-badges">
-            <div class="trust-item"><span>✓</span> 100% Free on Play Store</div>
+            <div class="trust-item"><span>✓</span> Unlimited Free Routines</div>
+            <div class="trust-item"><span>✓</span> 1-Tap Strong / Hevy CSV Import</div>
             <div class="trust-item"><span>✓</span> Works 100% Offline</div>
-            <div class="trust-item"><span>✓</span> Android 8.0+ Ready</div>
-            <div class="trust-item"><span>✓</span> No Paywall</div>
+            <div class="trust-item"><span>✓</span> Zero Subscription Paywall</div>
           </div>
 
           <div class="cta-group">
@@ -766,7 +788,7 @@
                 <th>Feature</th>
                 <th class="highlight-col">MyoCoach</th>
                 <th>Generic Notes App</th>
-                <th>Paid Subscription Apps</th>
+                <th>Paid Apps (Strong / Hevy)</th>
               </tr>
             </thead>
             <tbody>
@@ -817,6 +839,18 @@
                 <td class="highlight-col"><span class="check">✓ Full Offline</span></td>
                 <td><span class="check">✓ Yes</span></td>
                 <td><span class="cross">✕ Often Requires Sync</span></td>
+              </tr>
+              <tr>
+                <td><strong>Unlimited Custom Routines</strong></td>
+                <td class="highlight-col"><span class="check">✓ Unlimited Free Forever</span></td>
+                <td><span class="cross">✕ Plain text only</span></td>
+                <td><span class="cross">✕ Paywall after 3–4 routines</span></td>
+              </tr>
+              <tr>
+                <td><strong>1-Tap Strong &amp; Hevy CSV Import</strong></td>
+                <td class="highlight-col"><span class="check">✓ Migrate in 30s (Zero History Lost)</span></td>
+                <td><span class="cross">✕ No</span></td>
+                <td><span class="cross">✕ Export often locked / Manual</span></td>
               </tr>
               <tr>
                 <td><strong>Pricing</strong></td>
@@ -1072,8 +1106,38 @@
         document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
         if (!isOpen) {
           item.classList.add('active');
+          if (!window['ga-disable-G-V9P1NW8GR1'] && typeof gtag === 'function') {
+            var qEl = item.querySelector('.faq-question');
+            var qText = qEl ? qEl.textContent.replace(/[+\-]\s*$/, '').trim().slice(0, 100) : 'unknown';
+            gtag('event', 'faq_expand', { question: qText });
+          }
         }
       });
+    });
+
+    // Track real-user outbound Play Store & Coach Portal CTA clicks
+    document.addEventListener('click', function(e) {
+      if (window['ga-disable-G-V9P1NW8GR1'] || typeof gtag !== 'function') return;
+      var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link) return;
+      var href = link.getAttribute('href') || '';
+      if (href.indexOf('play.google.com/store/apps/details') !== -1) {
+        var ctaLocation = 'unknown';
+        try {
+          var url = new URL(href, window.location.origin);
+          var ref = new URLSearchParams(url.search).get('referrer') || '';
+          var refParams = new URLSearchParams(ref);
+          ctaLocation = refParams.get('utm_campaign') || link.className || 'play_link';
+        } catch (err) {}
+        gtag('event', 'play_store_click', {
+          cta_location: ctaLocation,
+          link_url: href
+        });
+      } else if (href === '/app/' || href.indexOf('/app/') === 0) {
+        gtag('event', 'coach_portal_click', {
+          cta_location: 'navbar'
+        });
+      }
     });
   </script>
 </body>
